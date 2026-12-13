@@ -53,6 +53,7 @@
     }
 
     .banner,
+    #source-status,
     .card {
       border: 1px solid #c7d5da;
       border-radius: 0.75rem;
@@ -67,6 +68,17 @@
 
     .card {
       margin-top: 1rem;
+    }
+
+    #source-status,
+    .card[id] {
+      scroll-margin-block-start: 1rem;
+    }
+
+    #source-status:focus-visible,
+    .card[id]:focus-visible {
+      outline: 3px solid #a33b00;
+      outline-offset: 3px;
     }
 
     .label {
@@ -140,11 +152,21 @@
         <p>This view contains no reporter identity, street address, precise location, or private fleet/site records.</p>
       </section>
 
+      <nav id="source-status" tabindex="-1" aria-labelledby="source-status-heading">
+        <h2 id="source-status-heading">Explore source status</h2>
+        <p>These three synthetic records show different evidence states, not current conditions.</p>
+        <ul>
+          <li><a href="#unverified-observation">Unverified observation</a></li>
+          <li><a href="#official-unavailable">Official source unavailable</a></li>
+          <li><a href="#air-quality-stale">Air-quality information stale</a></li>
+        </ul>
+      </nav>
+
       <section aria-labelledby="observation-heading">
         <h2 id="observation-heading">Human smoke observation</h2>
-        <article class="card">
+        <article class="card" id="unverified-observation" tabindex="-1" aria-labelledby="unverified-observation-heading">
           <p><span class="label">Synthetic fixture</span> <span class="label">Unverified</span></p>
-          <h3>Smoke report · Tanah Merah, Logan</h3>
+          <h3 id="unverified-observation-heading">Smoke report · Tanah Merah, Logan</h3>
           <p class="status">Unverified observation — this does not confirm a fire, its origin, or current official warning status.</p>
           <dl>
             <dt>Source</dt>
@@ -168,14 +190,15 @@
             <dt>Correction / retraction</dt>
             <dd>No correction or retraction is included in this fixture. Those are separate records and do not erase the original.</dd>
           </dl>
+          <p><a href="#source-status">Back to source-status index</a></p>
         </article>
       </section>
 
       <section aria-labelledby="official-heading">
         <h2 id="official-heading">Official-source example</h2>
-        <article class="card">
+        <article class="card" id="official-unavailable" tabindex="-1" aria-labelledby="official-unavailable-heading">
           <p><span class="label">Synthetic feed status</span> <span class="label">No official event loaded</span></p>
-          <h3>Queensland current incidents</h3>
+          <h3 id="official-unavailable-heading">Queensland current incidents</h3>
           <p class="status">Unavailable in this demonstration. No official incident records are supplied or implied; this does not establish that no incident exists.</p>
           <dl>
             <dt>Source</dt>
@@ -188,11 +211,12 @@
             <dd>No event to verify; reuse terms for a machine-readable feed have not been verified</dd>
           </dl>
           <p><a href="https://www.fire.qld.gov.au/Current-Incidents" rel="noopener noreferrer">Open Queensland current incidents</a></p>
+          <p><a href="#source-status">Back to source-status index</a></p>
         </article>
 
-        <article class="card">
+        <article class="card" id="air-quality-stale" tabindex="-1" aria-labelledby="air-quality-stale-heading">
           <p><span class="label">Synthetic feed status</span> <span class="label">Stale</span></p>
-          <h3>Air-quality information</h3>
+          <h3 id="air-quality-stale-heading">Air-quality information</h3>
           <p class="status">Stale synthetic status example. No air-quality reading is displayed.</p>
           <dl>
             <dt>Source</dt>
@@ -205,6 +229,7 @@
             <dd>Stale; older than the synthetic 15-minute maximum age</dd>
           </dl>
           <p><a href="https://apps.des.qld.gov.au/air-quality/health/" rel="noopener noreferrer">Open Queensland smoke and dust health information</a></p>
+          <p><a href="#source-status">Back to source-status index</a></p>
         </article>
       </section>
 

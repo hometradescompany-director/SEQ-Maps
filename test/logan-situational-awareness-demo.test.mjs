@@ -62,3 +62,24 @@ test("the demonstration has mobile and keyboard-accessible document structure", 
   assert.match(page, /@media \(max-width: 36rem\)/);
   assert.match(page, /grid-template-columns: 1fr/);
 });
+
+test("source-status explorer preserves distinct synthetic records and keyboard targets", () => {
+  const nav = page.match(/<nav id="source-status" tabindex="-1" aria-labelledby="source-status-heading">([\s\S]*?)<\/nav>/);
+  assert.ok(nav, "named focusable source-status navigation");
+  assert.ok(page.indexOf('id="scope-heading"') < page.indexOf('id="source-status"'), "warning precedes explorer");
+  const entries = [
+    ["unverified-observation", "Unverified observation", "Unverified human report"],
+    ["official-unavailable", "Official source unavailable", "No official event loaded"],
+    ["air-quality-stale", "Air-quality information stale", "Stale synthetic status example"],
+  ];
+  for (const [id, label, status] of entries) {
+    assert.ok(nav[1].includes('href="#' + id + '">' + label + '</a>'), "distinct local link: " + id);
+    const card = page.match(new RegExp('<article class="card" id="' + id + '" tabindex="-1" aria-labelledby="' + id + '-heading">([\\s\\S]*?)<\\/article>'));
+    assert.ok(card, "focusable existing card: " + id);
+    assert.ok(card[1].includes(status), "status preserved: " + id);
+    assert.ok(card[1].includes('id="' + id + '-heading"'), "accessible label: " + id);
+    assert.ok(card[1].includes('href="#source-status">Back to source-status index</a>'), "return link: " + id);
+  }
+  assert.equal((nav[1].match(/<a href="#/g) ?? []).length, entries.length);
+  assert.doesNotMatch(nav[1], /href="https?:|<script\b|<iframe\b|<img\b/i);
+});
