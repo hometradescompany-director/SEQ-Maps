@@ -56,7 +56,7 @@ test("the demonstration has mobile and keyboard-accessible document structure", 
   assert.match(page, /<html lang="en">/);
   assert.match(page, /name="viewport" content="width=device-width, initial-scale=1"/);
   assert.match(page, /<a class="skip-link" href="#main">Skip to demonstration<\/a>/);
-  assert.match(page, /<main id="main">/);
+  assert.match(page, /<main id="main" tabindex="-1">/);
   assert.match(page, /<h1>Logan situational awareness<\/h1>/);
   assert.match(page, /:focus-visible/);
   assert.match(page, /@media \(max-width: 36rem\)/);
