@@ -4,6 +4,14 @@ Local-first mapping and traffic intelligence for Southeast Queensland.
 
 SEQ Maps turns permitted public and local transport observations into auditable traffic context. The first objective is deliberately narrow: prove one complete path from source observation to useful local map intelligence, with provenance preserved end to end.
 
+## Place in the Atlas ecosystem
+
+SEQ Maps is an applied geospatial research domain in the Atlas ecosystem. It connects permitted transport observations to local context through explicit source, identity, freshness, licence and evidence boundaries. Its current modules and synthetic tests are not a live map service or an authorized feed.
+
+[Traffic Management Swarm Topology](https://github.com/hometradescompany-director/Traffic-Management-Swarm-Topology-) explores coordinated mobility decisions; the projects retain distinct observation and recommendation responsibilities.
+
+**Explore the wider ecosystem:** [Endless Technologies](https://endless-technologies.tech/) · [Public engineering portfolio](https://github.com/hometradescompany-director#selected-public-projects).
+
 ## Principles
 
 - **Local relevance first.** Prefer evidence that improves decisions for the place actually being served.
